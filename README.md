@@ -1,5 +1,7 @@
 # sinfallas/base-sast-opengrep
 
+> 🌐 **Language / Idioma:** **English (Canonical)** | [Español (`README.es.md`)](README.es.md) | [AI Agents (`llms.txt`)](llms.txt)
+
 [![Docker Pulls](https://img.shields.io/docker/pulls/sinfallas/base-sast-opengrep?style=flat&logo=docker&color=blue)](https://hub.docker.com/r/sinfallas/base-sast-opengrep)
 [![Multi-Arch](https://img.shields.io/badge/Arch-linux%2Famd64%20%7C%20linux%2Farm64-informational)](https://hub.docker.com/r/sinfallas/base-sast-opengrep)
 [![License: GPL-2.0-only](https://img.shields.io/badge/License-GPL--2.0--only-blue.svg)](https://github.com/tecno-consultores/base-sast-opengrep/blob/main/LICENSE)

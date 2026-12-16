@@ -40,6 +40,11 @@ Opciones:
   --check          Ejecuta docker buildx bake --check y trivy config sobre Dockerfile.
   -j, --jobs N     Concurrencia máxima de Bake (por defecto: ${BAKE_JOBS}).
   -h, --help       Muestra esta ayuda.
+
+Ejemplos:
+  ${BASH_SOURCE[0]} --check
+  ${BASH_SOURCE[0]} --local
+  ${BASH_SOURCE[0]} --arm64-check
 EOF
 }
 
@@ -204,7 +209,19 @@ validar_imagen() {
     -e HOME=/tmp \
     -v "${SCRIPT_DIR}/example:/src:ro" \
     "$test_tag" bash -euo pipefail -c '
-      # 1. Clean fixtures MUST parse all rules strictly (--strict) and report 0 findings across all 10 languages
+      # 0. Virgin fixture (empty directory) MUST pass cleanly with 0 findings
+      mkdir -p /tmp/virgin-src
+      opengrep scan \
+        --config /opt/opengrep-rules \
+        --strict \
+        --error \
+        --sarif \
+        --sarif-output /tmp/virgin.sarif \
+        /tmp/virgin-src >/dev/null
+      [[ -s /tmp/virgin.sarif ]]
+      grep -q "\"results\":\[\]" /tmp/virgin.sarif || grep -q "\"results\": \[\]" /tmp/virgin.sarif
+
+      # 1. Clean fixtures (nominal) MUST parse all rules strictly (--strict) and report 0 findings across all 10 languages
       opengrep scan \
         --config /opt/opengrep-rules \
         --strict \

@@ -1,0 +1,37 @@
+# sinfallas/base-sast-opengrep (AI Agent Reference)
+
+> Dedicated non-root (`10001:10001`), multi-arch (`linux/amd64`, `linux/arm64`), air-gapped semantic SAST image (`Debian trixie-slim`, `GPL-2.0-only` packaging `LGPL-2.1` OpenGrep `2.2.0`). Zero telemetry, zero SaaS login, zero Commons Clause rules.
+
+## Canonical Tags & Runtime Contract
+- Tags: `sinfallas/base-sast-opengrep:2.2.0`, `sinfallas/base-sast-opengrep:latest`.
+- Runtime invariants: `USER 10001:10001`, `HOME=/tmp`, `OPENGREP_RULES_DIR=/opt/opengrep-rules`, `SEMGREP_SEND_METRICS=off`, `DO_NOT_TRACK=1`, `Trivy HIGH/CRITICAL = 0`.
+- Default entrypoint is shell-compatible (`CMD ["opengrep", "--version"]`) so both `opengrep scan ...` and `sh -ec "<probe>"` work cleanly.
+
+## Embedded Offline Ruleset (`/opt/opengrep-rules`)
+- Manifest: `/opt/opengrep-rules-manifest.json` (`39` curated high-precision rules across `10` YAML packs, `GPL-2.0-only`).
+- Languages: `python`, `javascript`, `typescript`, `go`, `java`, `rust`, `php`, `csharp`, `bash`, `dockerfile`, `yaml`.
+- Coverage: OWASP Top 10 / ASVS 5.0 / CWE Top 25 (CMDi, SQLi, eval/RCE, unsafe deserialization, DOM XSS, TLS bypass, weak crypto, privileged containers, `docker.sock` mount, `permissions: write-all`).
+- Gold-Standard FP guarantee: `0` false positives across `qa-11x-lab` compliant scenarios (`07, 13, 16, 18, 20, 22, 23`).
+
+## Air-Gapped SARIF 2.1.0 Scan Command
+```bash
+docker run --rm --restart=no --network none --read-only \
+  --cap-drop=ALL --security-opt=no-new-privileges:true \
+  --tmpfs /tmp:rw,exec,nosuid,nodev -u "$(id -u):$(id -g)" \
+  -e HOME=/tmp -v "$(pwd):/src:ro" -w /src \
+  sinfallas/base-sast-opengrep:2.2.0 \
+  opengrep scan --config /opt/opengrep-rules --sarif --quiet /src
+```
+- Always sanitize raw SARIF via `.agents/scripts/_sarif_sanitizer.py` (`I4`: strip snippets/contextRegion, relative POSIX URIs, 64-hex `partialFingerprints`, `SEC-06` redaction) before saving `.agents/.cache/sarif/opengrep.sarif`.
+- Exit codes (`opengrep scan`): `0` clean (or findings without `--error`), `1` findings with `--error`, `2`/`7` config/CLI error.
+
+## Build & Trimodal Offline Lab Wrapper (`./build.sh`)
+- `./build.sh --check` — `docker buildx bake --check` + offline `trivy config`.
+- `./build.sh --local` — builds host arch, runs trimodal offline lab (`virgin` empty dir / `nominal` `example/clean` `0` FP / `degraded` `example/vulnerable` `10/10` langs) + Trivy `HIGH/CRITICAL = 0`, tags locally.
+- `./build.sh --validate-only` — validates without tagging or pushing.
+- `./build.sh --arm64-check` — validates `linux/arm64` without pushing.
+- `./build.sh` — operator-only multi-arch release push (AI agents MUST NEVER invoke push).
+
+## Governance & Human Docs
+- Human docs: `README.md` (EN canonical), `README.es.md` (ES 1:1 mirror).
+- Fleet contract: registered as `sast-opengrep` in `qa-11x-fleet-sync/fleet-manifest.json` (`group: "qa-11x"`, 36th image).
