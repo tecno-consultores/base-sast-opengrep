@@ -1,0 +1,49 @@
+rules:
+  - id: qa11x.dockerfile.security.add-remote-url
+    languages: [dockerfile]
+    severity: ERROR
+    message: "Avoid ADD with remote URLs; use curl with explicit SHA-256 checksum verification (CWE-494 / OWASP A08)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-494"]
+      owasp: ["A08:2021-Software and Data Integrity Failures"]
+      asvs: ["V14.2.1"]
+    pattern-either:
+      - pattern: ADD http://$URL $DEST
+      - pattern: ADD https://$URL $DEST
+
+  - id: qa11x.dockerfile.security.curl-pipe-shell
+    languages: [dockerfile]
+    severity: ERROR
+    message: "Avoid piping curl/wget directly into sh/bash inside Dockerfile RUN layers (CWE-829 / OWASP A08)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-829"]
+      owasp: ["A08:2021-Software and Data Integrity Failures"]
+      asvs: ["V14.2.1"]
+    patterns:
+      - pattern: RUN $CMD
+      - metavariable-regex:
+          metavariable: $CMD
+          regex: '(?i)(curl|wget)[^|&;]*\|\s*(ba)?sh'
+
+  - id: qa11x.dockerfile.security.chmod-777
+    languages: [dockerfile]
+    severity: WARNING
+    message: "Avoid chmod 777 world-writable permissions inside container images (CWE-732 / OWASP A05)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: MEDIUM
+      cwe: ["CWE-732"]
+      owasp: ["A05:2021-Security Misconfiguration"]
+      asvs: ["V14.1.1"]
+    patterns:
+      - pattern: RUN $CMD
+      - metavariable-regex:
+          metavariable: $CMD
+          regex: 'chmod\s+(-R\s+)?(0?777|a\+rwx)'

@@ -1,0 +1,69 @@
+rules:
+  - id: qa11x.go.security.tls-insecure-skip-verify
+    languages: [go]
+    severity: ERROR
+    message: "TLS verification disabled via InsecureSkipVerify: true (CWE-295 / OWASP A02)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-295"]
+      owasp: ["A02:2021-Cryptographic Failures"]
+      asvs: ["V9.2.1"]
+    pattern: |
+      tls.Config{..., InsecureSkipVerify: true, ...}
+
+  - id: qa11x.go.security.sql-injection-sprintf
+    languages: [go]
+    severity: ERROR
+    message: "SQL injection risk: fmt.Sprintf used inside SQL Query/Exec call (CWE-89 / OWASP A03)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-89"]
+      owasp: ["A03:2021-Injection"]
+      asvs: ["V5.3.4"]
+    pattern-either:
+      - pattern: $DB.Query(fmt.Sprintf(...), ...)
+      - pattern: $DB.QueryContext($CTX, fmt.Sprintf(...), ...)
+      - pattern: $DB.QueryRow(fmt.Sprintf(...), ...)
+      - pattern: $DB.QueryRowContext($CTX, fmt.Sprintf(...), ...)
+      - pattern: $DB.Exec(fmt.Sprintf(...), ...)
+      - pattern: $DB.ExecContext($CTX, fmt.Sprintf(...), ...)
+
+  - id: qa11x.go.security.command-injection-shell
+    languages: [go]
+    severity: ERROR
+    message: "OS command injection risk: shell invocation via exec.Command(\"sh\"|\"bash\", \"-c\", ...) (CWE-78 / OWASP A03)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-78"]
+      owasp: ["A03:2021-Injection"]
+      asvs: ["V5.3.8"]
+    pattern-either:
+      - pattern: exec.Command("sh", "-c", $CMD)
+      - pattern: exec.Command("bash", "-c", $CMD)
+      - pattern: exec.CommandContext($CTX, "sh", "-c", $CMD)
+      - pattern: exec.CommandContext($CTX, "bash", "-c", $CMD)
+
+  - id: qa11x.go.security.weak-crypto
+    languages: [go]
+    severity: WARNING
+    message: "Weak cryptographic algorithm (MD5/SHA-1/DES/RC4); use SHA-256+ and AES-GCM (CWE-327 / OWASP A02)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: MEDIUM
+      cwe: ["CWE-327"]
+      owasp: ["A02:2021-Cryptographic Failures"]
+      asvs: ["V6.2.2"]
+    pattern-either:
+      - pattern: md5.New()
+      - pattern: md5.Sum(...)
+      - pattern: sha1.New()
+      - pattern: sha1.Sum(...)
+      - pattern: des.NewCipher(...)
+      - pattern: rc4.NewCipher(...)

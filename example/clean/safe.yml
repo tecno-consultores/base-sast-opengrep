@@ -1,0 +1,9 @@
+name: ci
+permissions:
+  contents: read
+services:
+  app:
+    image: alpine:3.21
+    read_only: true
+    volumes:
+      - ./src:/app:ro

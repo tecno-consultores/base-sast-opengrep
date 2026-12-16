@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "pack_name": "qa-11x-owasp-asvs-cwe-curated",
+  "pack_version": "1.0.0",
+  "license": "GPL-2.0-only",
+  "opengrep_engine_license": "LGPL-2.1-only",
+  "languages": [
+    "python",
+    "javascript",
+    "typescript",
+    "go",
+    "java",
+    "rust",
+    "php",
+    "csharp",
+    "bash",
+    "dockerfile",
+    "yaml"
+  ],
+  "total_files": 10,
+  "total_rules": 39,
+  "files": [
+    {
+      "path": "bash/owasp-asvs-bash.yaml",
+      "sha256": "c7c400e9d28566eb43a9739eb3336e315f5a54bbcfcc23c3d71175c412c1040d",
+      "rule_count": 3,
+      "rule_ids": [
+        "qa11x.bash.security.curl-pipe-shell",
+        "qa11x.bash.security.tls-insecure-flag",
+        "qa11x.bash.security.eval-command-injection"
+      ]
+    },
+    {
+      "path": "csharp/owasp-asvs-csharp.yaml",
+      "sha256": "10566c367b97532eed51205295a16555327e714142175774abf8e46a84d0f68a",
+      "rule_count": 3,
+      "rule_ids": [
+        "qa11x.csharp.security.unsafe-deserialization",
+        "qa11x.csharp.security.tls-cert-validation-bypass",
+        "qa11x.csharp.security.weak-crypto"
+      ]
+    },
+    {
+      "path": "dockerfile/owasp-asvs-dockerfile.yaml",
+      "sha256": "05130c44e81ec9103cfa72d1bf9a9f54593b70fc08cae392452f49fff77aad2f",
+      "rule_count": 3,
+      "rule_ids": [
+        "qa11x.dockerfile.security.add-remote-url",
+        "qa11x.dockerfile.security.curl-pipe-shell",
+        "qa11x.dockerfile.security.chmod-777"
+      ]
+    },
+    {
+      "path": "go/owasp-asvs-go.yaml",
+      "sha256": "112757676b325e47f1209eede6d29e6d22abf36d28e1fb1d8feb8e5afb7dfe6b",
+      "rule_count": 4,
+      "rule_ids": [
+        "qa11x.go.security.tls-insecure-skip-verify",
+        "qa11x.go.security.sql-injection-sprintf",
+        "qa11x.go.security.command-injection-shell",
+        "qa11x.go.security.weak-crypto"
+      ]
+    },
+    {
+      "path": "java/owasp-asvs-java.yaml",
+      "sha256": "6d74ea9e042dd5245193a5e24f1f2951251f2038588a823566b43efd65ee9a9e",
+      "rule_count": 4,
+      "rule_ids": [
+        "qa11x.java.security.runtime-exec-injection",
+        "qa11x.java.security.unsafe-deserialization",
+        "qa11x.java.security.sql-injection-concat",
+        "qa11x.java.security.weak-crypto-cipher"
+      ]
+    },
+    {
+      "path": "javascript/owasp-asvs-jsts.yaml",
+      "sha256": "754f26f6e5a19f8040ea185cb24b62aa1c6e5c18843b623939fac351cab8987d",
+      "rule_count": 6,
+      "rule_ids": [
+        "qa11x.javascript.security.code-injection-eval",
+        "qa11x.javascript.security.dom-xss-sink",
+        "qa11x.javascript.security.child-process-exec",
+        "qa11x.javascript.security.tls-reject-unauthorized-false",
+        "qa11x.javascript.security.sql-injection-template",
+        "qa11x.javascript.security.weak-crypto-hash"
+      ]
+    },
+    {
+      "path": "php/owasp-asvs-php.yaml",
+      "sha256": "612a8688b99e3e78e7d2ddbec1334fbff58dfe105ef133c53a998e88fe740727",
+      "rule_count": 3,
+      "rule_ids": [
+        "qa11x.php.security.code-injection-eval",
+        "qa11x.php.security.command-injection",
+        "qa11x.php.security.tls-verify-disabled"
+      ]
+    },
+    {
+      "path": "python/owasp-asvs-python.yaml",
+      "sha256": "e04196567952afe6cf31c3572cb11d71742ddd4175746bc90db4c1f27d88093d",
+      "rule_count": 7,
+      "rule_ids": [
+        "qa11x.python.security.subprocess-shell-true",
+        "qa11x.python.security.code-injection-eval-exec",
+        "qa11x.python.security.unsafe-deserialization",
+        "qa11x.python.security.sql-injection-format",
+        "qa11x.python.security.tls-verify-disabled",
+        "qa11x.python.security.weak-hash-algorithm",
+        "qa11x.python.security.jinja2-autoescape-false"
+      ]
+    },
+    {
+      "path": "rust/owasp-asvs-rust.yaml",
+      "sha256": "6e24f94ca7e80e3c74bcdeb555c95c7eea86925d610f7e57d8779fc907171cba",
+      "rule_count": 3,
+      "rule_ids": [
+        "qa11x.rust.security.tls-danger-accept-invalid-certs",
+        "qa11x.rust.security.command-shell-c",
+        "qa11x.rust.security.sql-injection-format"
+      ]
+    },
+    {
+      "path": "yaml/owasp-asvs-yaml.yaml",
+      "sha256": "85a542473c0af6299958a22fd4a42a883e7505b92c453d7622dd0a2763e10cf4",
+      "rule_count": 3,
+      "rule_ids": [
+        "qa11x.yaml.security.docker-compose-privileged",
+        "qa11x.yaml.security.docker-socket-mount",
+        "qa11x.yaml.security.gha-write-all-permissions"
+      ]
+    }
+  ]
+}

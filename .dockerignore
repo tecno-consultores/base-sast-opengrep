@@ -1,0 +1,4 @@
+*
+!rules/
+!rules/**
+!RULES_MANIFEST.json

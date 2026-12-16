@@ -1,0 +1,48 @@
+rules:
+  - id: qa11x.php.security.code-injection-eval
+    languages: [php]
+    severity: ERROR
+    message: "Dynamic PHP code execution via eval() or assert() enables RCE (CWE-95 / OWASP A03)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-95"]
+      owasp: ["A03:2021-Injection"]
+      asvs: ["V5.2.4"]
+    pattern-either:
+      - pattern: eval($X);
+      - pattern: unserialize($X);
+
+  - id: qa11x.php.security.command-injection
+    languages: [php]
+    severity: ERROR
+    message: "OS command injection risk via shell_exec/system/passthru/exec with dynamic input (CWE-78 / OWASP A03)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-78"]
+      owasp: ["A03:2021-Injection"]
+      asvs: ["V5.3.8"]
+    pattern-either:
+      - pattern: shell_exec($CMD)
+      - pattern: system($CMD, ...)
+      - pattern: passthru($CMD, ...)
+      - pattern: proc_open($CMD, ...)
+
+  - id: qa11x.php.security.tls-verify-disabled
+    languages: [php]
+    severity: ERROR
+    message: "TLS verification disabled via CURLOPT_SSL_VERIFYPEER=false (CWE-295 / OWASP A02)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-295"]
+      owasp: ["A02:2021-Cryptographic Failures"]
+      asvs: ["V9.2.1"]
+    pattern-either:
+      - pattern: curl_setopt($CH, CURLOPT_SSL_VERIFYPEER, false)
+      - pattern: curl_setopt($CH, CURLOPT_SSL_VERIFYPEER, 0)
+      - pattern: curl_setopt($CH, CURLOPT_SSL_VERIFYHOST, 0)

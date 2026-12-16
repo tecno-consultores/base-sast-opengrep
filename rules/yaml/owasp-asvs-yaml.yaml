@@ -1,0 +1,49 @@
+rules:
+  - id: qa11x.yaml.security.docker-compose-privileged
+    languages: [yaml]
+    severity: ERROR
+    message: "Container runs with privileged: true, granting host-equivalent capabilities (CWE-250 / OWASP A05)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-250"]
+      owasp: ["A05:2021-Security Misconfiguration"]
+      asvs: ["V14.1.1"]
+    pattern: |
+      privileged: true
+
+  - id: qa11x.yaml.security.docker-socket-mount
+    languages: [yaml]
+    severity: ERROR
+    message: "Mounting /var/run/docker.sock inside containers breaks Rule Zero and grants root-equivalent host control (CWE-250 / OWASP A05)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-250"]
+      owasp: ["A05:2021-Security Misconfiguration"]
+      asvs: ["V14.1.1"]
+    patterns:
+      - pattern: |
+          volumes:
+            - ...
+            - $VOL
+            - ...
+      - metavariable-regex:
+          metavariable: $VOL
+          regex: '.*(/var/run/docker\.sock).*'
+
+  - id: qa11x.yaml.security.gha-write-all-permissions
+    languages: [yaml]
+    severity: ERROR
+    message: "GitHub Actions workflow requests permissions: write-all; enforce least-privilege contents: read (CWE-269 / OWASP A01)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-269"]
+      owasp: ["A01:2021-Broken Access Control"]
+      asvs: ["V4.1.1"]
+    pattern: |
+      permissions: write-all

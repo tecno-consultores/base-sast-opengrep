@@ -1,0 +1,46 @@
+rules:
+  - id: qa11x.bash.security.curl-pipe-shell
+    languages: [bash]
+    severity: ERROR
+    message: "Untrusted remote execution: avoid piping curl/wget directly into sh/bash (CWE-829 / OWASP A08)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-829"]
+      owasp: ["A08:2021-Software and Data Integrity Failures"]
+      asvs: ["V14.2.1"]
+    pattern-either:
+      - pattern: curl ... | sh
+      - pattern: curl ... | bash
+      - pattern: wget ... | sh
+      - pattern: wget ... | bash
+
+  - id: qa11x.bash.security.tls-insecure-flag
+    languages: [bash]
+    severity: ERROR
+    message: "TLS certificate verification disabled via curl -k/--insecure or wget --no-check-certificate (CWE-295 / OWASP A02)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-295"]
+      owasp: ["A02:2021-Cryptographic Failures"]
+      asvs: ["V9.2.1"]
+    pattern-either:
+      - pattern: curl ... -k ...
+      - pattern: curl ... --insecure ...
+      - pattern: wget ... --no-check-certificate ...
+
+  - id: qa11x.bash.security.eval-command-injection
+    languages: [bash]
+    severity: ERROR
+    message: "Avoid eval with dynamic variables in shell scripts to prevent command injection (CWE-78 / OWASP A03)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-78"]
+      owasp: ["A03:2021-Injection"]
+      asvs: ["V5.3.8"]
+    pattern: eval $CMD

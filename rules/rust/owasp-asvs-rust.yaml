@@ -1,0 +1,47 @@
+rules:
+  - id: qa11x.rust.security.tls-danger-accept-invalid-certs
+    languages: [rust]
+    severity: ERROR
+    message: "TLS certificate validation disabled via danger_accept_invalid_certs(true) (CWE-295 / OWASP A02)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-295"]
+      owasp: ["A02:2021-Cryptographic Failures"]
+      asvs: ["V9.2.1"]
+    pattern-either:
+      - pattern: $BUILDER.danger_accept_invalid_certs(true)
+      - pattern: $BUILDER.danger_accept_invalid_hostnames(true)
+
+  - id: qa11x.rust.security.command-shell-c
+    languages: [rust]
+    severity: ERROR
+    message: "OS command injection risk: invoking sh/bash -c with Command::new() (CWE-78 / OWASP A03)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-78"]
+      owasp: ["A03:2021-Injection"]
+      asvs: ["V5.3.8"]
+    pattern-either:
+      - pattern: Command::new("sh").arg("-c").arg($ARG)
+      - pattern: Command::new("bash").arg("-c").arg($ARG)
+      - pattern: Command::new("sh").args(["-c", $ARG])
+      - pattern: Command::new("bash").args(["-c", $ARG])
+
+  - id: qa11x.rust.security.sql-injection-format
+    languages: [rust]
+    severity: ERROR
+    message: "SQL injection risk: format!() passed directly to SQL query/execute (CWE-89 / OWASP A03)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-89"]
+      owasp: ["A03:2021-Injection"]
+      asvs: ["V5.3.4"]
+    pattern-either:
+      - pattern: sqlx::query(&format!(...))
+      - pattern: $CONN.execute(&format!(...), ...)

@@ -1,0 +1,47 @@
+rules:
+  - id: qa11x.csharp.security.unsafe-deserialization
+    languages: [csharp]
+    severity: ERROR
+    message: "Unsafe .NET deserialization via BinaryFormatter or TypeNameHandling.All (CWE-502 / OWASP A08)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-502"]
+      owasp: ["A08:2021-Software and Data Integrity Failures"]
+      asvs: ["V5.5.3"]
+    pattern-either:
+      - pattern: new BinaryFormatter()
+      - pattern: TypeNameHandling.All
+      - pattern: TypeNameHandling.Auto
+
+  - id: qa11x.csharp.security.tls-cert-validation-bypass
+    languages: [csharp]
+    severity: ERROR
+    message: "TLS certificate validation unconditionally bypassed (CWE-295 / OWASP A02)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-295"]
+      owasp: ["A02:2021-Cryptographic Failures"]
+      asvs: ["V9.2.1"]
+    pattern-either:
+      - pattern: HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
+      - pattern: $H.ServerCertificateCustomValidationCallback = ($A, $B, $C, $D) => true;
+
+  - id: qa11x.csharp.security.weak-crypto
+    languages: [csharp]
+    severity: WARNING
+    message: "Weak cryptographic algorithm (MD5/SHA1/DES); use SHA256+ and AES-GCM (CWE-327 / OWASP A02)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: MEDIUM
+      cwe: ["CWE-327"]
+      owasp: ["A02:2021-Cryptographic Failures"]
+      asvs: ["V6.2.2"]
+    pattern-either:
+      - pattern: MD5.Create()
+      - pattern: SHA1.Create()
+      - pattern: DES.Create()

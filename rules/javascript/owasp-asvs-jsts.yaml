@@ -1,0 +1,125 @@
+rules:
+  - id: qa11x.javascript.security.code-injection-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Dynamic code execution via eval() or new Function() enables XSS/RCE (CWE-95 / OWASP A03)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-95"]
+      owasp: ["A03:2021-Injection"]
+      asvs: ["V5.2.4"]
+    paths:
+      exclude:
+        - "**/.nuxt/**"
+        - "**/.next/**"
+        - "**/.output/**"
+        - "**/dist/**"
+        - "**/node_modules/**"
+    pattern-either:
+      - pattern: eval($X)
+      - pattern: new Function(...)
+
+  - id: qa11x.javascript.security.dom-xss-sink
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Direct DOM HTML injection via innerHTML/outerHTML/document.write/dangerouslySetInnerHTML (CWE-79 / OWASP A03)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-79"]
+      owasp: ["A03:2021-Injection"]
+      asvs: ["V5.3.3"]
+    paths:
+      exclude:
+        - "**/.nuxt/**"
+        - "**/.next/**"
+        - "**/.output/**"
+        - "**/dist/**"
+        - "**/node_modules/**"
+    pattern-either:
+      - patterns:
+          - pattern: $EL.innerHTML = $VAL
+          - pattern-not: $EL.innerHTML = "..."
+          - pattern-not: $EL.innerHTML = `...`
+      - pattern: $EL.innerHTML = `...${$VAR}...`
+      - patterns:
+          - pattern: $EL.outerHTML = $VAL
+          - pattern-not: $EL.outerHTML = "..."
+          - pattern-not: $EL.outerHTML = `...`
+      - pattern: $EL.outerHTML = `...${$VAR}...`
+      - pattern: document.write(...)
+      - pattern: document.writeln(...)
+      - pattern: |
+          <$TAG dangerouslySetInnerHTML={{ __html: $VAL }} ... />
+      - pattern: |
+          <$TAG dangerouslySetInnerHTML={{ __html: $VAL }} ...>...</$TAG>
+
+  - id: qa11x.javascript.security.child-process-exec
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "OS command injection risk: use execFile/spawn with argument array instead of shell-invoking exec() (CWE-78 / OWASP A03)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-78"]
+      owasp: ["A03:2021-Injection"]
+      asvs: ["V5.3.8"]
+    pattern-either:
+      - pattern: child_process.exec(`...${$VAR}...`, ...)
+      - pattern: child_process.execSync(`...${$VAR}...`, ...)
+      - pattern: exec(`...${$VAR}...`, ...)
+      - pattern: execSync(`...${$VAR}...`, ...)
+      - pattern: child_process.exec($A + $B, ...)
+      - pattern: child_process.execSync($A + $B, ...)
+
+  - id: qa11x.javascript.security.tls-reject-unauthorized-false
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "TLS certificate verification disabled (rejectUnauthorized: false / NODE_TLS_REJECT_UNAUTHORIZED=0) (CWE-295 / OWASP A02)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-295"]
+      owasp: ["A02:2021-Cryptographic Failures"]
+      asvs: ["V9.2.1"]
+    pattern-either:
+      - pattern: "{ ..., rejectUnauthorized: false, ... }"
+      - pattern: process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"
+      - pattern: process.env["NODE_TLS_REJECT_UNAUTHORIZED"] = "0"
+
+  - id: qa11x.javascript.security.sql-injection-template
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "SQL injection risk: interpolated template literal passed directly to .query() (CWE-89 / OWASP A03)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-89"]
+      owasp: ["A03:2021-Injection"]
+      asvs: ["V5.3.4"]
+    pattern-either:
+      - pattern: $DB.query(`...${$VAR}...`, ...)
+      - pattern: $DB.execute(`...${$VAR}...`, ...)
+
+  - id: qa11x.javascript.security.weak-crypto-hash
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Weak cryptographic hash (MD5/SHA-1); prefer SHA-256 or stronger (CWE-328 / OWASP A02)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: MEDIUM
+      cwe: ["CWE-328"]
+      owasp: ["A02:2021-Cryptographic Failures"]
+      asvs: ["V6.2.2"]
+    pattern-either:
+      - pattern: crypto.createHash("md5")
+      - pattern: crypto.createHash("sha1")
+      - pattern: createHash("md5")
+      - pattern: createHash("sha1")
