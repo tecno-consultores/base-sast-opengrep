@@ -1,0 +1,59 @@
+rules:
+  - id: qa11x.terraform.security.unrestricted-ingress-cidr
+    languages: [terraform]
+    severity: ERROR
+    message: "Security group ingress allows unrestricted internet access (0.0.0.0/0 or ::/0); restrict CIDR ranges to least-privilege networks (CWE-284 / OWASP A01)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-284"]
+      owasp: ["A01:2021-Broken Access Control"]
+      asvs: ["V14.2.1"]
+    pattern-either:
+      - pattern: |
+          ingress {
+            ...
+            cidr_blocks = [..., "0.0.0.0/0", ...]
+            ...
+          }
+      - pattern: |
+          ingress {
+            ...
+            ipv6_cidr_blocks = [..., "::/0", ...]
+            ...
+          }
+
+  - id: qa11x.terraform.security.public-s3-acl
+    languages: [terraform]
+    severity: ERROR
+    message: "Object storage bucket configured with public ACL (public-read / public-read-write); enforce private ACL and public access block (CWE-732 / OWASP A01)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-732"]
+      owasp: ["A01:2021-Broken Access Control"]
+      asvs: ["V4.1.1"]
+    pattern-either:
+      - pattern: |
+          acl = "public-read"
+      - pattern: |
+          acl = "public-read-write"
+
+  - id: qa11x.terraform.security.unencrypted-storage
+    languages: [terraform]
+    severity: ERROR
+    message: "Storage or database resource disables encryption at rest (encrypted/storage_encrypted = false); enable KMS/AES-256 encryption (CWE-311 / OWASP A02)."
+    metadata:
+      category: security
+      confidence: HIGH
+      impact: HIGH
+      cwe: ["CWE-311"]
+      owasp: ["A02:2021-Cryptographic Failures"]
+      asvs: ["V6.1.1"]
+    pattern-either:
+      - pattern: |
+          storage_encrypted = false
+      - pattern: |
+          encrypted = false

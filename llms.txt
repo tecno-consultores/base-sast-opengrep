@@ -8,8 +8,8 @@
 - Default entrypoint is shell-compatible (`CMD ["opengrep", "--version"]`) so both `opengrep scan ...` and `sh -ec "<probe>"` work cleanly.
 
 ## Embedded Offline Ruleset (`/opt/opengrep-rules`)
-- Manifest: `/opt/opengrep-rules-manifest.json` (`39` curated high-precision rules across `10` YAML packs, `GPL-2.0-only`).
-- Languages: `python`, `javascript`, `typescript`, `go`, `java`, `rust`, `php`, `csharp`, `bash`, `dockerfile`, `yaml`.
+- Manifest: `/opt/opengrep-rules-manifest.json` (`42` curated high-precision rules across `11` YAML packs, `GPL-2.0-only`).
+- Languages: `python`, `javascript`, `typescript`, `go`, `java`, `rust`, `php`, `csharp`, `bash`, `dockerfile`, `yaml`, `terraform`.
 - Coverage: OWASP Top 10 / ASVS 5.0 / CWE Top 25 (CMDi, SQLi, eval/RCE, unsafe deserialization, DOM XSS, TLS bypass, weak crypto, privileged containers, `docker.sock` mount, `permissions: write-all`).
 - Gold-Standard FP guarantee: `0` false positives across `qa-11x-lab` compliant scenarios (`07, 13, 16, 18, 20, 22, 23`).
 

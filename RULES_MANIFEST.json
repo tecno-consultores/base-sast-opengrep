@@ -15,10 +15,11 @@
     "csharp",
     "bash",
     "dockerfile",
-    "yaml"
+    "yaml",
+    "terraform"
   ],
-  "total_files": 10,
-  "total_rules": 39,
+  "total_files": 11,
+  "total_rules": 42,
   "files": [
     {
       "path": "bash/owasp-asvs-bash.yaml",
@@ -127,6 +128,16 @@
         "qa11x.yaml.security.docker-compose-privileged",
         "qa11x.yaml.security.docker-socket-mount",
         "qa11x.yaml.security.gha-write-all-permissions"
+      ]
+    },
+    {
+      "path": "terraform/owasp-asvs-terraform.yaml",
+      "sha256": "3d60006022a2e941fa2e53726da9ff2da430fea2dfa886b84b9569e6a4e711d6",
+      "rule_count": 3,
+      "rule_ids": [
+        "qa11x.terraform.security.unrestricted-ingress-cidr",
+        "qa11x.terraform.security.public-s3-acl",
+        "qa11x.terraform.security.unencrypted-storage"
       ]
     }
   ]

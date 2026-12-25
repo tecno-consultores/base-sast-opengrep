@@ -12,7 +12,7 @@
 `sinfallas/base-sast-opengrep` is a dedicated multi-architecture (`linux/amd64`, `linux/arm64`), non-root (`10001:10001`) offline semantic SAST Docker image for **Standard QA-11X (Milestone 48)**. It bundles:
 
 * **OpenGrep `2.2.0`** (native Linux ELF binary verified by SHA-256 at build time, **LGPL-2.1**, zero telemetry, zero SaaS login).
-* **Curated Offline OWASP Top 10 / ASVS 5.0 / CWE Top 25 Ruleset** pre-installed under `/opt/opengrep-rules` (100% clean-room open-source rules with zero Commons Clause encumbrance), covering **10 languages**: Python, TypeScript/JavaScript, Go, Java, Rust, PHP, C#, Bash, Dockerfile, and YAML.
+* **Curated Offline OWASP Top 10 / ASVS 5.0 / CWE Top 25 Ruleset** pre-installed under `/opt/opengrep-rules` (42 clean-room open-source rules with zero Commons Clause encumbrance), covering **11 rule packs / 12 languages**: Python, TypeScript/JavaScript, Go, Java, Rust, PHP, C#, Bash, Dockerfile, YAML, and Terraform/OpenTofu HCL.
 
 It is designed for strict air-gapped execution (`--network none --read-only --tmpfs /tmp:rw,exec,nosuid,nodev -u "$(id -u):$(id -g)" --cap-drop=ALL --security-opt=no-new-privileges:true`).
 

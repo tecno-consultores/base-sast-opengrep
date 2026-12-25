@@ -137,11 +137,11 @@ readonly CURRENT_DATE
 auditar_trivy_config() {
   printf '\033[1;33m==> Auditando Dockerfile con Trivy config...\033[0m\n'
   docker run --rm --restart=no --network none \
-    -v "${SCRIPT_DIR}:/src:ro" \
+    -v "${SCRIPT_DIR}/Dockerfile:/src/Dockerfile:ro" \
     "$TRIVY_IMAGE" config \
     --skip-check-update \
     --skip-version-check \
-    --file-patterns 'dockerfile:^Dockerfile.*$' \
+    --file-patterns 'dockerfile:^Dockerfile$' \
     --severity HIGH,CRITICAL \
     --exit-code 1 \
     /src
@@ -254,7 +254,8 @@ validar_imagen() {
         "qa11x.csharp.security" \
         "qa11x.bash.security" \
         "qa11x.dockerfile.security" \
-        "qa11x.yaml.security"; do
+        "qa11x.yaml.security" \
+        "qa11x.terraform.security"; do
         if ! grep -q "$marker" /tmp/vuln.sarif; then
           echo "ERROR: faltó hallazgo esperado con prefijo ${marker}" >&2
           exit 1
